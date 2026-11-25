@@ -68,10 +68,14 @@ def main():
             continue
         if relative.name.startswith("google") and relative.suffix.lower() == ".html":
             continue
+        if relative.parent == Path(".") and (ROOT / relative.stem / "index.html").is_file():
+            continue
         if not has_visible_content(path):
             continue
         if relative.as_posix() == "index.html":
             url = BASE_URL + "/"
+        elif relative.name == "index.html":
+            url = BASE_URL + "/" + quote(relative.parent.as_posix(), safe="/-._~") + "/"
         else:
             url = BASE_URL + "/" + quote(relative.as_posix(), safe="/-._~")
         pages.append((url, relative))
